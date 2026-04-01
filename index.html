@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown App</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-blue-950">
+
+    <!-- countdown form -->
+    <div id="formArea" class="bg-white max-w-100 mx-auto p-4 rounded shadow-2xl mt-20">
+        <form id="inputForm" class="grid gap-3 ">
+            <div class="font-semibold text-xl grid gap-2">
+                <label for="counterTitle">Enter Countdown Title</label>
+                <input type="text" name="title" id="counterTitle" placeholder="What are you counting to?"
+                    class="ring-1 ring-gray-300 focus:outline-none focus:ring-gray-400  rounded max-w-full ps-2 py-1 text-lg">
+            </div>
+            <div class="font-semibold text-xl grid gap-2">
+                <label for="counterDate">Pick a Date</label>
+                <input type="date" name="date-picker" id="counterDate"
+                    class="ring-1 ring-gray-300 focus:outline-0 focus:ring-gray-400  rounded max-w-full ps-2 py-1 text-lg text-gray-500">
+            </div>
+            <p id="errorMessage" class="text-red-500"></p>
+            <button type="submit"
+                class="bg-blue-400 py-2 rounded text-white cursor-pointer hover:bg-blue-500 font-semibold">Submit</button>
+        </form>
+    </div>
+    <!-- end countdown form -->
+
+    <!-- main counter -->
+    <div id="mainCounter" class="bg-white max-w-100 mx-auto p-4 rounded shadow-2xl mt-20 text-center space-y-4 hidden">
+        <h1 id="mainCounterTitle" class="text-2xl font-semibold capitalize">Counter Title</h1>
+        <ul class="grid grid-cols-4 justify-between text-center">
+            <li class="grid uppercase"><span class="text-3xl font-semibold">3</span>Days</li>
+            <li class="grid uppercase"><span class="text-3xl font-semibold">6</span>Hours</li>
+            <li class="grid uppercase"><span class="text-3xl font-semibold">12</span>Minutes</li>
+            <li class="grid uppercase"><span class="text-3xl font-semibold">23</span>Seconds</li>
+        </ul>
+        <button id="resetBtn" type="reset"
+            class="bg-blue-400 rounded py-2 text-white font-semibold hover:bg-blue-500 w-full cursor-pointer">Reset</button>
+    </div>
+    <!-- end main counter -->
+
+    <!-- complete screen -->
+    <div id="complete" class="bg-white max-w-100 mx-auto p-4 rounded shadow-2xl mt-20 text-center space-y-4 hidden">
+        <h1 class="text-green-500 font-bold text-4xl capitalize">Counter Completed!</h1>
+        <h2 id="completeInfo" class="text-xl font-semibold">Countdonw finished on 27-07-2026</h2>
+        <button id="completeBtn" class="bg-blue-400 w-full py-2 text-white rounded font-semibold cursor-pointer">New
+            Countdown</button>
+    </div>
+    <!-- end complete screen -->
+
+
+
+
+    <!-- external js -->
+    <script src="index.js"></script>
+</body>
+
+</html>
