@@ -13,13 +13,13 @@ const completeBtn = document.getElementById("completeBtn");
 
 const dateInput = document.getElementById("counterDate");
 
-let countdownValue = Date;
+let countdownValue = 0;
 let countdownActive;
 
-const second = 1000;
-const minute = second * 60;
-const hour = minute * 60;
-const day = hour * 24;
+const second = 1000,
+  minute = second * 60,
+  hour = minute * 60,
+  day = hour * 24;
 
 let title = "";
 let date = "";
@@ -29,6 +29,8 @@ console.log(today);
 
 dateInput.setAttribute("min", today);
 const updateDom = () => {
+  clearInterval(countdownActive);
+
   countdownActive = setInterval(() => {
     let now = new Date().getTime();
     let distance = countdownValue - now;
@@ -38,17 +40,17 @@ const updateDom = () => {
     const minutes = Math.floor((distance % hour) / minute);
     const seconds = Math.floor((distance % minute) / second);
 
-    if (distance < 0) {
+    if (distance <= 0) {
       mainCounter.classList.add("hidden");
       formArea.classList.add("hidden");
       complete.classList.remove("hidden");
       clearInterval(countdownActive);
       completeInfo.textContent = `${title} is finished on ${date}`;
     } else {
-      timeElements[0].textContent = days;
-      timeElements[1].textContent = hours;
-      timeElements[2].textContent = minutes;
-      timeElements[3].textContent = seconds;
+      timeElements[0].textContent = `${days < 10 ? "0" + days : days}`;
+      timeElements[1].textContent = `${hours < 10 ? "0" + hours : hours}`;
+      timeElements[2].textContent = `${minutes < 10 ? "0" + minutes : minutes}`;
+      timeElements[3].textContent = `${seconds < 10 ? "0" + seconds : seconds}`;
       mainCounterTitle.textContent = title;
       mainCounter.classList.remove("hidden");
       formArea.classList.add("hidden");
@@ -61,21 +63,23 @@ const updateCountdown = (e) => {
   title = e.target["counterTitle"].value;
   date = e.target["counterDate"].value;
 
+  if (title.trim() === "" || date === "") {
+    errorMessage.innerText = `Please enter both inputs`;
+  } else {
+    errorMessage.innerText = ``;
+    countdownValue = new Date(date).getTime();
+    updateDom();
+  }
+
   const savedCountdown = {
     title: title,
     date: date,
   };
 
   localStorage.setItem("countdown", JSON.stringify(savedCountdown));
-
-  if (title.trim() === "" || date === "") {
-    errorMessage.innerText = `Please enter both inputes`;
-  } else {
-    countdownValue = new Date(date).getTime();
-    updateDom();
-  }
 };
 
+// reset button
 const reset = () => {
   localStorage.removeItem("countdown");
   mainCounter.classList.add("hidden");
@@ -83,13 +87,13 @@ const reset = () => {
   clearInterval(countdownActive);
   title = "";
   date = "";
-  formArea.classList.remove("hidden", "block");
+  formArea.classList.remove("hidden");
   form.reset();
 };
 
 const restoreCountdown = () => {
   if (localStorage.getItem("countdown")) {
-    form.classList.add("hidden");
+    formArea.classList.add("hidden");
     let countdownData = JSON.parse(localStorage.getItem("countdown"));
     title = countdownData.title;
     date = countdownData.date;
