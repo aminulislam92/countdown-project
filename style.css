@@ -1,0 +1,26 @@
+.custAnimate{
+        animation: complete 4s infinite;
+    }
+    
+    @keyframes complete{
+        0%{
+            color:red;
+        }
+        25%{
+            color:yellow;
+            transform: rotate(5deg);
+        }
+        50%{
+            color:green;
+            transform: scale(1.2);
+        }
+        75%{
+            color:blue;
+            transform: rotate(-5deg);
+        }
+    
+        100%{
+            color:red;
+            transform: rotate(0deg);
+        }
+    }
